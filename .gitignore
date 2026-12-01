@@ -1,8 +1,10 @@
-# SQLite geçici işlem dosyaları (ana .db dosyası depoya eklenir)
+# SQLite geçici işlem dosyaları
 *.db-journal
 *.db-wal
 *.db-shm
-*.sqlite
+database/*.db-journal
+database/*.db-wal
+database/*.db-shm
 
 # VS Code ve editör ayarları
 .vscode/
@@ -12,7 +14,3 @@
 Thumbs.db
 desktop.ini
 .DS_Store
-
-# Ortam ve log dosyaları
-.env
-*.log
