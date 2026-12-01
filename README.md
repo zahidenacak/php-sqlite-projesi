@@ -1,22 +1,39 @@
-# Sanat Akımları Kataloğu (PHP & SQLite)
+# Sanat Arşivi ve Etkinlik Takvimi
 
-Bu proje, PHP ve SQLite kullanılarak geliştirilmiş web tabanlı bir sanat eserleri kataloglama ve yönetim uygulamasıdır. Uygulama; sanat tarihindeki altı temel akıma ait seçkin eserlerin dönemlerine göre sınıflandırılmasını, görüntülenmesini ve veritabanı üzerinden yönetilmesini sağlar.
+PHP ve SQLite kullanılarak geliştirilmiş; sanat eserleri, sanat akımları, sanatçılar, müzeler ve güncel sanat etkinliklerinin yönetilebildiği bir web uygulamasıdır.
 
 ## Projenin Amacı ve Kapsamı
 
-Uygulama, kullanıcıların farklı sanat akımlarına ait eserleri düzenli bir arayüz üzerinden inceleyebilmesi ve temel veritabanı işlemlerini (**CRUD** — Ekleme, Listeleme, Güncelleme, Silme) gerçekleştirebilmesi amacıyla hazırlanmıştır.
+Uygulama, kullanıcıların farklı sanat akımlarına ait eserleri düzenli bir arayüz üzerinden inceleyebilmesi, temel veritabanı işlemlerini (**CRUD** — Ekleme, Listeleme, Güncelleme, Silme) gerçekleştirebilmesi ve yaklaşan sanat, kültür ve tarih etkinliklerini görüntüleyebilmesi amacıyla hazırlanmıştır.
 
-Veritabanında **6 sanat akımı** altında her birinden **20 farklı sanatçıya ait eser** olmak üzere toplam **120 başlangıç eseri** yer almaktadır:
-* **Rönesans** (1400 – 1600)
-* **Barok** (1600 – 1750)
-* **Romantizm** (1780 – 1850)
-* **Empresyonizm** (1860 – 1890)
-* **Post-Empresyonizm** (1886 – 1905)
-* **Sürrealizm** (1920 – 1960)
+Öne Çıkan Özellikler
 
-## Temel Özellikler
+Eser Kataloğu (index.php): Sanat eserlerini listeleme, arama ve filtreleme; açılır formlar üzerinden yeni eser ekleme, düzenleme ve silme (CRUD) işlemleri.
 
-* **Akım Bazlı Filtreleme:** Kullanıcı seçtiği sanat akımına tıklayarak yalnızca ilgili döneme ait eserleri, dönem aralığı ve akım açıklamasıyla birlikte görüntüleyebilir.
-* **Eser Ekleme ve Kayıt Kontrolü:** Form aracılığıyla koleksiyona yeni eser eklenebilir. Sistem, büyük/küçük harf duyarlılığı olmaksızın aynı akım, ressam, orijinal eser adı ve yıl bilgisine sahip kayıtların tekrar eklenmesini engeller.
-* **Güncelleme ve Silme:** Mevcut eserlerin bilgileri düzenlenebilir veya onay mekanizmasıyla veritabanından silinebilir.
-* **Otomatik Veritabanı Kurulumu:** Veritabanı dosyası veya tablo mevcut değilse ilk çalıştırmada otomatik olarak oluşturulur ve örnek veriler yüklenir.
+Sanat Akımları (akimlar.php): Akım detaylarını görüntüleme ve yeni akım ekleme/yönetme ekranı.
+
+Sanatçılar Dizini (sanatcilar.php): Sanatçıları alfabetik sırayla inceleme ve biyografi/eser detaylarına erişim.
+
+Sanat Takvimi (takvim.php): Sergi, konser, tiyatro ve sempozyum etkinliklerini arama, şehir/tür/tarih filtreleme, sayfalama (sayfa başına 18 kart), yeni etkinlik ekleme ve silme özellikleri.
+
+Etkileşimli Modüller (test.php, secmen_firca.php): Sanat bilgi testi ve kullanıcı tercihine göre akım öneren seçmen fırça ekranı.
+
+Proje Yapısı
+
+php-sqlite projesi/
+├── assets/
+│   └── style.css             # Ortak arayüz stilleri
+├── config/
+│   └── baglanti.php          # SQLite (PDO) veritabanı bağlantısı
+├── database/
+│   ├── kurulum.php           # Tablo oluşturma ve başlangıç verileri betiği
+│   └── sanat_akimlari.db     # SQLite veritabanı dosyası
+├── includes/
+│   ├── header.php            # Üst gezinme menüsü ve sayfa başı yapısı
+│   └── footer.php            # Alt bilgi alanı
+├── index.php                 # Eserler kataloğu ve yönetim sayfası
+├── akimlar.php               # Sanat akımları sayfası
+├── sanatcilar.php            # Sanatçılar dizini
+├── takvim.php                # Sanat takvimi ve etkinlik yönetimi
+├── test.php                  # Bilgi testi sayfası
+└── secmen_firca.php          # Seçmen fırça sayfası
